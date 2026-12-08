@@ -212,7 +212,7 @@ public class ElasticsearchClusterConfiguration extends Diffable implements Copya
             .warmType(getWarmType())
             .warmCount(getWarmCount());
 
-        if (getEnableZoneAwareness() != null) {
+        if (Boolean.TRUE.equals(getEnableZoneAwareness()) && getZoneAwarenessConfiguration() != null) {
             builder = builder.zoneAwarenessConfig(getZoneAwarenessConfiguration().toZoneAwarenessConfig());
         }
 
